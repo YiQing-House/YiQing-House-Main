@@ -1,0 +1,8 @@
+{
+  "name": "YiQing's House",
+  "description": "YiQing 的个人数字空间，聚合了视频去水印、AI 实验室等前沿工具。",
+  "requestFramePermissions": [
+    "microphone",
+    "camera"
+  ]
+}
