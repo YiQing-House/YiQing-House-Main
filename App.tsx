@@ -125,10 +125,11 @@ const App: React.FC = () => {
             id: ToolType.DEWATERMARK,
             title: "短视频解析助手",
             category: "VIDEO TOOLS",
-            desc: "全平台视频无痕提取，4K 画质解析",
-            img: "https://images.unsplash.com/photo-1614850523459-c2f4c699c52e?q=80&w=800&auto=format&fit=crop",
+            desc: "B站去水印与多格式下载，直达新版工具页",
+            img: "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop",
             color: "orange",
-            isReal: true
+            isReal: true,
+            externalLink: "https://bili.qhouse.asia/"
         },
         {
             id: ToolType.AI_LAB,
