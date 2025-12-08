@@ -107,8 +107,20 @@ const App: React.FC = () => {
 
   // SECTION 2: Works (Tools) - GRID MATRIX STYLE
   const WorksSection = () => {
+    type ProjectItem = {
+        id: string;
+        title: string;
+        category: string;
+        desc: string;
+        img: string;
+        color: string;
+        isReal: boolean;
+        externalLink?: string;
+        isHighlighted?: boolean;
+    };
+
     // Project Configuration
-    const projects = [
+    const projects: ProjectItem[] = [
         {
             id: ToolType.DEWATERMARK,
             title: "短视频解析助手",
@@ -129,13 +141,15 @@ const App: React.FC = () => {
         },
         // Placeholders below
         {
-            id: 'sonic',
-            title: "语音合成",
+            id: 'music-player',
+            title: "音乐播放器",
             category: "AUDIO",
-            desc: "AI 语音克隆与音效合成引擎",
-            img: "https://images.unsplash.com/photo-1511379938547-c1f69419868d?q=80&w=800&auto=format&fit=crop",
-            color: "purple",
-            isReal: false
+            desc: "在线音乐播放与歌单管理，享受云端音效",
+            img: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?q=80&w=800&auto=format&fit=crop",
+            color: "pink",
+            isReal: true,
+            externalLink: "https://music-player.qhouse.asia/#/",
+            isHighlighted: true
         },
         {
             id: 'ocr',
@@ -184,6 +198,16 @@ const App: React.FC = () => {
         }
     ];
 
+    const handleProjectClick = (item: ProjectItem) => {
+        if (item.externalLink) {
+            window.open(item.externalLink, '_blank', 'noopener,noreferrer');
+            return;
+        }
+        if (item.isReal) {
+            setActiveTool(item.id as ToolType);
+        }
+    };
+
     return (
         <section className="h-screen w-full snap-start flex flex-col items-center justify-center relative p-6 md:p-8 overflow-hidden">
             {/* Ambient Background */}
@@ -202,8 +226,8 @@ const App: React.FC = () => {
                     {projects.map((item, index) => (
                         <Reveal key={index} direction="up" delay={index * 50} className="w-full">
                             <div 
-                                onClick={() => item.isReal && setActiveTool(item.id as ToolType)}
-                                className={`group relative aspect-[4/5] frameless-card rounded-2xl overflow-hidden transition-all duration-500 ${item.isReal ? 'cursor-pointer hover:-translate-y-1 hover:shadow-xl hover:shadow-white/5' : 'cursor-default opacity-50 grayscale hover:grayscale-0 hover:opacity-100'}`}
+                                onClick={() => handleProjectClick(item)}
+                                className={`group relative aspect-[4/5] frameless-card rounded-2xl overflow-hidden transition-all duration-500 ${item.isReal ? 'cursor-pointer hover:-translate-y-1 hover:shadow-xl hover:shadow-white/5' : 'cursor-default opacity-50 grayscale hover:grayscale-0 hover:opacity-100'} ${item.isHighlighted ? 'ring-2 ring-white/40 shadow-white/20 brightness-110 saturate-125' : ''}`}
                             >
                                 {/* Background Image */}
                                 <div className={`absolute inset-0 bg-gradient-to-br from-${item.color}-500/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500`}></div>
